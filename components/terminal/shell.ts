@@ -997,7 +997,7 @@ const npm: Cmd = (args) => {
     };
   if (sub === "run" && (args[1] === "dev" || args[1] === "start") || sub === "dev")
     return out(T(b("▲ Next.js 16.2"), d(" (turbopack)")), T("- Local:        ", U(SITE, SITE)), T(ok("✓ Ready in 412ms")), T(d("(you're already on it)")));
-  if (sub === "run" && args[1] === "build") return out(T(ok("✓ Compiled successfully")), T(d("Route (app)   ○ /   ○ /ui   ○ /ui/projects")));
+  if (sub === "run" && args[1] === "build") return out(T(ok("✓ Compiled successfully")), T(d("Route (app)   ○ /   ○ /ui")));
   if (sub === "test") return out(T(ok("PASS"), " src/portfolio.test.ts"), T("  ✓ hires the developer (1ms)"), T(d("Tests: 1 passed, 1 total")));
   if (sub === "-v" || sub === "--version") return out(T("10.9.0"));
   return out(T("try ", L("npm install", "npm install"), d(" · "), L("npm run dev", "npm run dev"), d(" · "), L("npm test", "npm test")));
