@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+/* Warm paper bento: one sand-colored sheet split into cells by hairlines, one ink-black
+   panel, one lavender cell, near-black text. "paper" is light text on
+   dark surfaces and "ink" dark text; "amber" is the dark button color. */
+:root {
+  --dk-room: #e9e3dc;
+  --dk-wood: #efeae4;
+  --dk-wood-2: #e2dbd2;
+  --dk-line: #a59c92;
+  --dk-cream: #1d1b19;
+  --dk-mute: #6e675f;
+  --dk-faint: #958d84;
+  --dk-amber: #232120;
+  --dk-amber-deep: #000000;
+  --dk-sage: #1d1b19;
+  --dk-live: #2fb35a;
+  --dk-lilac: #e3ddf0;
+  --dk-panel: #1d1c1b;
+  --dk-paper: #f4f0eb;
+  --dk-ink: #1d1b19;
+}
+
+@theme inline {
+  --color-dk-room: var(--dk-room);
+  --color-dk-wood: var(--dk-wood);
+  --color-dk-wood-2: var(--dk-wood-2);
+  --color-dk-line: var(--dk-line);
+  --color-dk-cream: var(--dk-cream);
+  --color-dk-mute: var(--dk-mute);
+  --color-dk-faint: var(--dk-faint);
+  --color-dk-amber: var(--dk-amber);
+  --color-dk-amber-deep: var(--dk-amber-deep);
+  --color-dk-sage: var(--dk-sage);
+  --color-dk-live: var(--dk-live);
+  --color-dk-lilac: var(--dk-lilac);
+  --color-dk-panel: var(--dk-panel);
+  --color-dk-paper: var(--dk-paper);
+  --color-dk-ink: var(--dk-ink);
+  --font-sans: var(--font-dk-sans), system-ui, sans-serif;
+  --font-mono: var(--font-dk-sans), system-ui, sans-serif;
+  --font-display: var(--font-dk-display), var(--font-dk-sans), sans-serif;
+  --font-term: var(--font-term), ui-monospace, monospace;
+  /* The project book: Unbounded titles, Inter reading text. */
+  --font-serif: var(--font-display);
+  --font-read: var(--font-sans);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+  /* Wide screens: the page is one screen tall, and every size is in rem, so the root size
+     follows whichever of width or height runs out first. 16px at 1440 x 1066. */
+  @media (min-width: 768px) {
+    html {
+      font-size: clamp(8px, min(1.111vw, 1.5vh), 22px);
+    }
+  }
+  body {
+    margin: 0;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    color: var(--dk-cream);
+    background-color: var(--dk-room);
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  button {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--dk-lilac);
+    color: var(--dk-cream);
+  }
+}
+
+@layer base {
+  .font-serif {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* The badge's ring of text turns slowly, once every 24 seconds. */
+@keyframes dk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Popups (project, lists) rise in slightly. */
+@keyframes dk-open {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
+/* ---------- terminal drawer (components/site/TerminalDrawer.tsx) ----------
+   A green phosphor screen sliding in from the right. Colors match C in
+   components/terminal/lines.ts. */
+.term-glow {
+  text-shadow: 0 0 6px rgba(90, 255, 140, 0.45);
+}
+.term-drawer .term-panel {
+  box-shadow: -30px 0 80px -20px rgba(0, 0, 0, 0.7);
+  animation: term-slide-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.term-drawer .term-backdrop {
+  animation: term-fade-in 0.32s ease-out both;
+}
+.term-drawer[data-leaving="1"] .term-panel {
+  animation: term-slide-out 0.28s cubic-bezier(0.4, 0, 1, 1) both;
+}
+.term-drawer[data-leaving="1"] .term-backdrop {
+  animation: term-fade-out 0.28s ease-in both;
+}
+@keyframes term-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes term-slide-out {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes term-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes term-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* The screen: a soft inner glow, faint scanlines over everything, and old lines
+   fading out at the top as they scroll away. */
+.term-screen {
+  box-shadow:
+    inset 0 0 60px rgba(60, 255, 120, 0.06),
+    0 0 0 1px rgba(60, 255, 120, 0.04);
+}
+.term-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+}
+.term-scroll {
+  padding: 18px 22px 8px;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 44px);
+  scrollbar-width: thin;
+  scrollbar-color: #1f5a32 transparent;
+}
+.term-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #6fe08c;
+  font: inherit;
+  text-shadow: inherit;
+  padding: 0;
+  /* The block cursor is drawn by the component. */
+  caret-color: transparent;
+}
+.term-input::placeholder {
+  color: #2f6b42;
+}
+.term-chip {
+  border: 1px solid #1f5a32;
+  border-radius: 4px;
+  padding: 0 9px;
+  font-size: 17px;
+  cursor: pointer;
+  color: #6fe08c;
+  background: transparent;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+.term-chip:hover {
+  border-color: #8cff9f;
+  background: rgba(140, 255, 159, 0.1);
+  color: #d2ffdc;
+}
+.term-drawer ::selection {
+  background: #8cff9f;
+  color: #040b06;
+}
+
+/* `exit`: the screen closes like an app window, then the drawer slides away. */
+@keyframes term-close {
+  to {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+    filter: blur(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .term-drawer .term-panel,
+  .term-drawer .term-backdrop {
+    animation-duration: 0.01ms !important;
+  }
+}

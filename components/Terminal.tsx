@@ -1,11 +1,9 @@
 "use client";
 
-// The terminal look of the portfolio. Rendering, keyboard (including vim motions in
-// NORMAL mode), the first-visit question, the contact prompt, the vim screen and
+// The terminal look of the portfolio, shown in a drawer over the regular site. Rendering,
+// keyboard (including vim motions in NORMAL mode), the contact prompt, the vim screen and
 // animations live here; what commands do lives in ./terminal/shell.
 import { Component, createRef, useEffect, useRef, useState } from "react";
-import { getMode, setMode, UI_PATH } from "@/lib/mode";
-import ModeGate from "./ModeGate";
 import { EMAIL } from "./terminal/data";
 import { a, C, d, echoLine, g, L, type Line, ok, r, type Seg, T, type TextLine, U } from "./terminal/lines";
 import { complete, type Ctx, exec, newCtx, SECRETS, tilde, welcome } from "./terminal/shell";
@@ -84,15 +82,13 @@ interface State {
   hIdx: number;
   flow: Flow | null;
   cwd: string; // as shown (~/projects/…)
-  // Asking first-time visitors whether a terminal suits them.
-  gate: boolean;
   // Inside the pretend vim: the prompt takes ex commands until :q.
   vim: { tries: number } | null;
   closing: boolean;
 }
 
-export default class Terminal extends Component<{ showChips?: boolean }, State> {
-  state: State = { blocks: [], mode: "insert", sel: 0, input: "", caret: 0, hist: [], hIdx: -1, flow: null, cwd: "~", gate: false, vim: null, closing: false };
+export default class Terminal extends Component<{ showChips?: boolean; onClose: () => void }, State> {
+  state: State = { blocks: [], mode: "insert", sel: 0, input: "", caret: 0, hist: [], hIdx: -1, flow: null, cwd: "~", vim: null, closing: false };
   ctx: Ctx = newCtx();
   scrollEl = createRef<HTMLDivElement>();
   inputEl = createRef<HTMLInputElement>();
@@ -107,22 +103,19 @@ export default class Terminal extends Component<{ showChips?: boolean }, State> 
   // A press inside the terminal is in progress; its click decides focus itself.
   pressing = false;
   anim: ReturnType<typeof setInterval> | null = null;
+  booted = false;
 
   componentDidMount() {
-    const mode = getMode();
-    if (mode === "ui") {
-      window.location.replace(UI_PATH);
-      return;
-    }
     try {
       (JSON.parse(localStorage.getItem(SECRETS_KEY) ?? "[]") as string[]).forEach((x) => this.ctx.found.add(x));
     } catch {}
-    // First visit: the terminal shows behind the choice dialog as a preview.
-    this.push(welcome(), { gate: mode !== "terminal" });
+    // React's dev double-mount would print the welcome twice.
+    if (!this.booted) this.push(welcome());
+    this.booted = true;
     // Capture phase, so nothing else on the page can swallow the vim keys first.
     window.addEventListener("keydown", this.handleKey, true);
     window.addEventListener("pointerup", this.endPress);
-    if (mode === "terminal") setTimeout(() => this.inputEl.current?.focus(), 60);
+    setTimeout(() => this.inputEl.current?.focus(), 60);
   }
   componentWillUnmount() {
     window.removeEventListener("keydown", this.handleKey, true);
@@ -134,7 +127,6 @@ export default class Terminal extends Component<{ showChips?: boolean }, State> 
   endPress = () =>
     setTimeout(() => {
       this.pressing = false;
-      if (this.state.gate) return;
       this.syncMode();
       if (this.state.mode === "normal") this.focusCatcher();
     }, 0);
@@ -213,21 +205,11 @@ export default class Terminal extends Component<{ showChips?: boolean }, State> 
     });
   }
 
-  // Answer to the first-visit dialog.
-  choose = (c: "ui" | "terminal") => {
-    if (c === "ui") {
-      this.leave([]);
-      return;
-    }
-    setMode("terminal");
-    this.setState({ gate: false }, () => this.inputEl.current?.focus());
-  };
-  // Close the terminal like an app window, then go to the regular site.
+  // Close the terminal like an app window, back to the regular site underneath.
   leave(out: Line[]) {
-    setMode("ui");
     this.stopAnim();
     this.push([...out, T(d("closing terminal…"))], { closing: true });
-    setTimeout(() => window.location.assign(UI_PATH), 420);
+    setTimeout(() => this.props.onClose(), 420);
   }
 
   vimScreen(path: string, body: string[]): Line[] {
@@ -323,7 +305,7 @@ export default class Terminal extends Component<{ showChips?: boolean }, State> 
   }
   complete() {
     const v = this.state.input;
-    if (!v || this.state.gate || this.state.flow || this.state.vim) return;
+    if (!v || this.state.flow || this.state.vim) return;
     const res = complete(v, this.ctx);
     if (res.value) this.setState({ input: res.value, caret: res.value.length });
     if (res.options && res.options.length > 1)
@@ -387,7 +369,7 @@ export default class Terminal extends Component<{ showChips?: boolean }, State> 
   };
   // INSERT only while the prompt actually has focus.
   syncMode() {
-    if (this.state.gate || this.state.mode !== "insert" || !document.hasFocus()) return;
+    if (this.state.mode !== "insert" || !document.hasFocus()) return;
     if (document.activeElement === this.inputEl.current) return;
     if (this.state.flow) this.push([T(d("contact cancelled"))], { flow: null });
     this.setState({ mode: "normal", sel: 0 }, () => {
@@ -397,7 +379,7 @@ export default class Terminal extends Component<{ showChips?: boolean }, State> 
   }
 
   handleKey = (e: KeyboardEvent) => {
-    if (this.state.gate || document.activeElement === this.inputEl.current) return;
+    if (document.activeElement === this.inputEl.current) return;
     if (this.state.mode === "insert") {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -457,7 +439,7 @@ export default class Terminal extends Component<{ showChips?: boolean }, State> 
   };
 
   render() {
-    const { blocks, mode, sel, flow, cwd, input, caret, gate, vim, closing } = this.state;
+    const { blocks, mode, sel, flow, cwd, input, caret, vim, closing } = this.state;
     const chips = this.props.showChips !== false;
     const normal = mode === "normal";
     const lastI = blocks.length - 1;
@@ -501,9 +483,9 @@ export default class Terminal extends Component<{ showChips?: boolean }, State> 
         style={{
           whiteSpace: "pre-wrap",
           wordBreak: "break-word",
-          minHeight: "1.4em",
-          fontSize: l.size || "13px",
-          lineHeight: l.lh || "1.55",
+          minHeight: "1.3em",
+          fontSize: l.size || "1em",
+          lineHeight: l.lh || "1.35",
           fontWeight: l.weight || 400,
           letterSpacing: l.ls || "normal",
         }}
@@ -567,36 +549,29 @@ export default class Terminal extends Component<{ showChips?: boolean }, State> 
     if (chips) CHIPS.forEach((c) => links.push({ text: c, cmd: c }));
     this.links = links;
 
-    const promptText = flow ? `? ${FLOW[flow.step]} › ` : vim ? ":" : "❯ ";
+    const promptText = flow ? `? ${FLOW[flow.step]} › ` : vim ? ":" : "$ ";
     const at = Math.min(caret, input.length);
 
     return (
       <>
       <div
-        // Behind the first-visit dialog: visible as a preview, but not reachable.
-        inert={gate}
-        className={gate ? "term-behind" : undefined}
         onClick={this.focusInput}
         onPointerDown={() => {
           this.pressing = true;
         }}
         style={{
           width: "100%",
-          height: "100dvh",
-          background: C.ink,
-          borderLeft: `2px solid ${C.teal}`,
+          height: "100%",
           color: C.fg,
           display: "flex",
           flexDirection: "column",
           overflow: "hidden",
-          font: "400 13px/1.55 var(--font-term), ui-monospace, monospace",
+          font: "400 19px/1.35 var(--font-term), ui-monospace, monospace",
+          textShadow: "0 0 6px rgba(90, 255, 140, 0.45)",
           animation: closing ? "term-close .42s cubic-bezier(.4,0,1,1) forwards" : undefined,
           transformOrigin: "50% 60%",
         }}
       >
-        {/* Pane border, like a tmux/zellij split: accent along the top. */}
-        <div style={{ height: 2, flex: "none", background: `linear-gradient(90deg, ${C.line} 0 50%, ${C.accent} 50% 100%)` }} />
-
         <textarea
           ref={this.catcherEl}
           aria-hidden
@@ -608,7 +583,7 @@ export default class Terminal extends Component<{ showChips?: boolean }, State> 
         />
         <div ref={this.scrollEl} className="term-scroll" style={{ flex: 1, minHeight: 0, overflowY: "auto" }}>
           {body}
-          {/* Starship-style prompt: the folder on its own line, then ❯ and the input. */}
+          {/* Starship-style prompt: the folder on its own line, then $ and the input. */}
           {!flow && !vim && <div style={{ color: C.teal, fontWeight: 700 }}>{cwd}</div>}
           <div style={{ display: "flex", alignItems: "baseline", gap: 0, whiteSpace: "pre" }}>
             <span style={{ color: C.prompt, fontWeight: 700 }}>{promptText}</span>
@@ -666,26 +641,18 @@ export default class Terminal extends Component<{ showChips?: boolean }, State> 
         )}
 
         {/* tmux/zellij-style tab bar: active tab is the mode, then the folder. */}
-        <div style={{ height: 26, flex: "none", display: "flex", alignItems: "center", gap: 2, padding: "0 6px 4px", fontSize: 12, fontWeight: 700 }}>
+        <div style={{ height: 30, flex: "none", display: "flex", alignItems: "center", gap: 2, padding: "0 6px 6px", fontSize: 16, fontWeight: 700 }}>
           <span style={{ height: "100%", display: "flex", alignItems: "center", gap: 6, padding: "0 10px", background: normal ? C.prompt : vim ? C.live : C.accent, color: C.ink }}>
             ○ {normal ? "normal" : vim ? "vim" : flow ? "prompt" : "insert"}
           </span>
           <span style={{ height: "100%", display: "flex", alignItems: "center", gap: 6, padding: "0 10px", background: C.panel, color: C.fg, fontWeight: 500, minWidth: 0, overflow: "hidden", whiteSpace: "nowrap" }}>
             <span style={{ color: C.teal }}>▣</span> 1 nasi <span style={{ color: C.dim, overflow: "hidden", textOverflow: "ellipsis" }}>{cwd}</span>
           </span>
-          <span style={{ marginLeft: "auto", padding: "0 10px", color: C.dim, fontWeight: 400, fontSize: 11, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+          <span style={{ marginLeft: "auto", padding: "0 10px", color: C.dim, fontWeight: 400, fontSize: 15, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
             {normal ? "j/k move · ⏎ open · gg/G top/bottom · h/l prev/next · / find · i type" : "tab complete · ↑↓ history · ctrl+c cancel · ctrl+l clear · esc vim mode"}
           </span>
         </div>
       </div>
-      {/* Floating way out, for anyone who picked the terminal by mistake. */}
-      {!gate && (
-        <button type="button" onClick={() => this.leave([])} title="Close the terminal and go to the regular site" className="term-switch" data-leaving={closing ? "1" : "0"}>
-          <span className="term-switch-dot" aria-hidden />
-          Not a coder? <b>Regular site →</b>
-        </button>
-      )}
-      {gate && <ModeGate onChoose={this.choose} leaving={closing} />}
       </>
     );
   }

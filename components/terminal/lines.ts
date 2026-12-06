@@ -1,23 +1,24 @@
 // Output model shared by the terminal and its shell: a block of lines, each a row of
 // coloured segments, some clickable (cmd runs a command, url opens a tab).
 
-// Tokyo Night–style palette; keep in sync with app/(terminal)/globals.css.
+// Green phosphor palette: everything is a shade of CRT green except errors.
+// Keep in sync with the .term styles in app/(ui)/globals.css.
 export const C = {
-  accent: "#7aa2f7", // headings, links, selection, active tab
-  teal: "#73daca", // paths and command arguments
-  prompt: "#c3d86b", // the ❯ prompt character
-  cursor: "#c0caf5",
-  live: "#9ece6a",
-  amber: "#e0af68",
-  red: "#f7768e",
-  purple: "#bb9af7",
-  dim: "#7c84a8",
-  fg: "#c0caf5",
-  bright: "#e9ecfb",
-  ink: "#1a1b26",
-  panel: "#24283b",
-  line: "#2f334d",
-  edge: "#414868",
+  accent: "#9dffb4", // headings, links, selection, active tab
+  teal: "#62e08c", // paths and command arguments
+  prompt: "#8cff9f", // the prompt character
+  cursor: "#8cff9f",
+  live: "#b8ff7a",
+  amber: "#dcf77a",
+  red: "#ff8a74",
+  purple: "#7af0c8",
+  dim: "#3e8a55",
+  fg: "#6fe08c",
+  bright: "#d2ffdc",
+  ink: "#040b06",
+  panel: "#0a1a0f",
+  line: "#12351d",
+  edge: "#1f5a32",
 };
 
 export interface Seg {
@@ -70,11 +71,11 @@ export const pad = (s: string, n: number): Seg => ({ text: " ".repeat(Math.max(1
 // Plain text of a line, for pipes (grep, wc, sort…).
 export const plain = (l: Line) => (l.kind === "text" ? l.segs.map((s) => s.text).join("") : `[ ${l.label} ]`);
 
-// "open solaris" echoed the way a shell shows it: ❯ command args.
+// "open solaris" echoed the way a shell shows it: $ command args.
 export const echoLine = (cmd: string): TextLine => {
   const [c0 = "", ...rest] = cmd.split(" ");
   return T(
-    { text: "❯ ", color: C.prompt, weight: 700 },
+    { text: "$ ", color: C.prompt, weight: 700 },
     { text: c0, color: C.bright },
     { text: rest.length ? " " + rest.join(" ") : "", color: C.teal },
   );

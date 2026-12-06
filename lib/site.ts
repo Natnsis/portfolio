@@ -1,5 +1,3 @@
-export const PROJECTS_PATH = "/ui/projects";
-
 export const STACK: string[] = [
   "TS/JS",
   "Golang",
