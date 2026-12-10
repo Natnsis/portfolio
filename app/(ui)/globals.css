@@ -1,69 +1,41 @@
 @import "tailwindcss";
 
-/* Warm paper bento: one sand-colored sheet split into cells by hairlines, one ink-black
-   panel, one lavender cell, near-black text. "paper" is light text on
-   dark surfaces and "ink" dark text; "amber" is the dark button color. */
+/* One light theme. Warm paper, near-black ink for headings and filled controls, dark
+   grey body text, lighter greys for labels and dividers. */
 :root {
-  --dk-room: #e9e3dc;
-  --dk-wood: #efeae4;
-  --dk-wood-2: #e2dbd2;
-  --dk-line: #a59c92;
-  --dk-cream: #1d1b19;
-  --dk-mute: #6e675f;
-  --dk-faint: #958d84;
-  --dk-amber: #232120;
-  --dk-amber-deep: #000000;
-  --dk-sage: #1d1b19;
-  --dk-live: #2fb35a;
-  --dk-lilac: #e3ddf0;
-  --dk-panel: #1d1c1b;
-  --dk-paper: #f4f0eb;
-  --dk-ink: #1d1b19;
+  --n-bg: #f4f1ea;
+  --n-paper: #f6f4ee;
+  --n-well: #e6e1d7;
+  --n-well-hover: #ded8cc;
+  --n-ink: #111111;
+  --n-text: #333333;
+  --n-muted: #5c5c5c;
+  --n-faint: #beb8ad;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-dk-room: var(--dk-room);
-  --color-dk-wood: var(--dk-wood);
-  --color-dk-wood-2: var(--dk-wood-2);
-  --color-dk-line: var(--dk-line);
-  --color-dk-cream: var(--dk-cream);
-  --color-dk-mute: var(--dk-mute);
-  --color-dk-faint: var(--dk-faint);
-  --color-dk-amber: var(--dk-amber);
-  --color-dk-amber-deep: var(--dk-amber-deep);
-  --color-dk-sage: var(--dk-sage);
-  --color-dk-live: var(--dk-live);
-  --color-dk-lilac: var(--dk-lilac);
-  --color-dk-panel: var(--dk-panel);
-  --color-dk-paper: var(--dk-paper);
-  --color-dk-ink: var(--dk-ink);
-  --font-sans: var(--font-dk-sans), system-ui, sans-serif;
-  --font-mono: var(--font-dk-sans), system-ui, sans-serif;
-  --font-display: var(--font-dk-display), var(--font-dk-sans), sans-serif;
+  --color-n-bg: var(--n-bg);
+  --color-n-paper: var(--n-paper);
+  --color-n-well: var(--n-well);
+  --color-n-ink: var(--n-ink);
+  --color-n-text: var(--n-text);
+  --color-n-muted: var(--n-muted);
+  --color-n-faint: var(--n-faint);
+  --font-sans: var(--font-n-sans), "Futura", system-ui, sans-serif;
   --font-term: var(--font-term), ui-monospace, monospace;
-  /* The project book: Unbounded titles, Inter reading text. */
-  --font-serif: var(--font-display);
-  --font-read: var(--font-sans);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: light;
-  }
-  /* Wide screens: the page is one screen tall, and every size is in rem, so the root size
-     follows whichever of width or height runs out first. 16px at 1440 x 1066. */
-  @media (min-width: 768px) {
-    html {
-      font-size: clamp(8px, min(1.111vw, 1.5vh), 22px);
-    }
   }
   body {
     margin: 0;
     overflow-x: clip;
     font-family: var(--font-sans);
-    color: var(--dk-cream);
-    background-color: var(--dk-room);
+    color: var(--n-text);
+    background-color: var(--n-bg);
     -webkit-font-smoothing: antialiased;
   }
   a {
@@ -74,30 +46,8 @@
     cursor: pointer;
   }
   ::selection {
-    background: var(--dk-lilac);
-    color: var(--dk-cream);
-  }
-}
-
-@layer base {
-  .font-serif {
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-}
-
-/* The badge's ring of text turns slowly, once every 24 seconds. */
-@keyframes dk-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Popups (project, lists) rise in slightly. */
-@keyframes dk-open {
-  from {
-    opacity: 0;
-    transform: translateY(6px) scale(0.985);
+    background: var(--n-ink);
+    color: var(--n-bg);
   }
 }
 
@@ -113,14 +63,144 @@
   }
 }
 
+/* ---------- home (components/site/Home.tsx) ---------- */
+.u-hover:hover,
+.navbtn:hover,
+.tagbtn:hover,
+.clearbtn:hover,
+.mrow:hover .dl {
+  color: var(--n-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.navbtn:focus-visible,
+.tagbtn:focus-visible,
+.chip:focus-visible,
+.clearbtn:focus-visible,
+.peekbtn:focus-visible,
+.ico:focus-visible,
+.mbtn:focus-visible {
+  outline: 1px solid var(--n-ink);
+  outline-offset: 4px;
+}
+
+/* A project's mockup lifts and tilts on hover, and "View details" rises in. */
+.proj .stage {
+  transition: background-color 0.4s ease;
+}
+.proj:hover .stage,
+.proj:has(.peekbtn:focus-visible) .stage {
+  background-color: var(--n-well-hover);
+}
+.proj .device {
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.proj:hover .device,
+.proj:has(.peekbtn:focus-visible) .device {
+  transform: translateY(-10px) rotate(-2deg);
+  box-shadow: 0 36px 64px rgba(17, 17, 17, 0.22);
+}
+.proj .peek {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+.proj:hover .peek,
+.peekbtn:focus-visible .peek {
+  opacity: 1;
+  transform: none;
+}
+.ico {
+  transition: background-color 0.2s ease;
+}
+.ico:hover {
+  background-color: var(--n-well);
+}
+
+/* A filter chip shows its × on hover. */
+.chip {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    gap 0.2s ease;
+}
+.chip .x {
+  width: 0;
+  opacity: 0;
+  transition:
+    width 0.2s ease,
+    opacity 0.2s ease;
+}
+.chip:hover,
+.chip:focus-visible {
+  background-color: var(--n-ink);
+  color: var(--n-paper);
+  gap: 8px;
+}
+.chip:hover .x,
+.chip:focus-visible .x {
+  width: 12px;
+  opacity: 1;
+}
+/* Touch screens can't hover, so "View details" stays shown there. */
+@media (hover: none) and (pointer: coarse) {
+  .proj .peek {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Seat map (SeatMap in HomeClient.tsx): a seat lifts on hover and names its project. */
+.seat:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+.seat-tip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--n-ink);
+  color: var(--n-paper);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(4px, -50%);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+.seat:hover .seat-tip,
+.seat:focus-visible .seat-tip,
+.tiphost:hover .seat-tip,
+.tiphost:focus-visible .seat-tip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+.seat:focus-visible,
+.tiphost:focus-visible {
+  outline: 1px solid var(--n-ink);
+  outline-offset: 2px;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 /* ---------- terminal drawer (components/site/TerminalDrawer.tsx) ----------
-   A green phosphor screen sliding in from the right. Colors match C in
+   A green phosphor screen rising from the bottom, over the page. Colors match C in
    components/terminal/lines.ts. */
 .term-glow {
   text-shadow: 0 0 6px rgba(90, 255, 140, 0.45);
 }
 .term-drawer .term-panel {
-  box-shadow: -30px 0 80px -20px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 -30px 80px rgba(0, 0, 0, 0.75);
   animation: term-slide-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .term-drawer .term-backdrop {
@@ -134,12 +214,12 @@
 }
 @keyframes term-slide-in {
   from {
-    transform: translateX(100%);
+    transform: translateY(100%);
   }
 }
 @keyframes term-slide-out {
   to {
-    transform: translateX(100%);
+    transform: translateY(100%);
   }
 }
 @keyframes term-fade-in {
@@ -189,23 +269,45 @@
 .term-input::placeholder {
   color: #2f6b42;
 }
-.term-chip {
-  border: 1px solid #1f5a32;
-  border-radius: 4px;
-  padding: 0 9px;
-  font-size: 17px;
+/* The command row: numbered function keys, "1 Help", "2 Ls"… */
+/* Five to a row on phones, all ten in one row from tablets up. */
+.term-key {
+  flex: 1 1 20%;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: stretch;
+  font-size: 20px;
+  line-height: 1;
   cursor: pointer;
-  color: #6fe08c;
-  background: transparent;
-  transition:
-    background-color 0.15s,
-    border-color 0.15s,
-    color 0.15s;
+  color: #66ff8c;
+  text-shadow: none;
 }
-.term-chip:hover {
-  border-color: #8cff9f;
-  background: rgba(140, 255, 159, 0.1);
-  color: #d2ffdc;
+@media (min-width: 768px) {
+  .term-key {
+    flex-basis: 0;
+  }
+}
+.term-key-n {
+  display: flex;
+  align-items: center;
+  padding: 0 4px 0 10px;
+}
+.term-key-label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  margin-right: 6px;
+  padding: 0 8px;
+  background: #33ff66;
+  color: #050a06;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+.term-key:hover .term-key-label,
+.term-key[data-chip-sel="1"] .term-key-label {
+  background: #a6ffbf;
 }
 .term-drawer ::selection {
   background: #8cff9f;

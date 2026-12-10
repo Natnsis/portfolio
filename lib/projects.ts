@@ -2,10 +2,14 @@ import projectsData from "@/data/projects.json";
 
 export interface Project {
   title: string;
+  // Kept in the file but left off the site and the terminal.
+  hidden?: boolean;
   categories: string[];
   tags: string[];
   image?: string;
   meta: string;
+  // Shown instead of "Live" / "Source only", e.g. "In production".
+  status?: string;
   live: boolean;
   liveUrl?: string;
   githubUrl?: string;
@@ -16,7 +20,7 @@ export interface Project {
 
 // Adding a project is just an entry appended to the end of data/projects.json
 // — no code changes, and it's automatically picked up by the homepage.
-export const PROJECTS: Project[] = projectsData as Project[];
+export const PROJECTS: Project[] = (projectsData as Project[]).filter((p) => !p.hidden);
 
 // Homepage shows whatever was added most recently — the last 6 entries in
 // the file — instead of a manually curated flag.
@@ -44,6 +48,8 @@ export const projectMeta = (p: Project) => {
   const [kind = "", year = "", role = ""] = p.meta.split(" · ");
   return { kind, year, role };
 };
+
+export const projectStatus = (p: Project) => p.status ?? (p.live ? "Live" : "Source only");
 
 // Some entries keep a placeholder liveUrl while not live; only link real ones.
 export const liveUrl = (p: Project) => (p.live ? p.liveUrl : undefined);

@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
-import { Inter, Unbounded, VT323 } from "next/font/google";
+import { Jost, VT323 } from "next/font/google";
 import "./globals.css";
 
-// Inter for everything, Unbounded (wide and heavy) only for the name,
-// VT323 (a CRT pixel font) inside the terminal drawer.
-const inter = Inter({ subsets: ["latin"], variable: "--font-dk-sans" });
-const display = Unbounded({ subsets: ["latin"], variable: "--font-dk-display" });
+// Jost (a geometric sans after Futura) for everything, VT323 (a CRT pixel font) inside the terminal drawer.
+const sans = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-n-sans" });
 const term = VT323({ subsets: ["latin"], weight: "400", variable: "--font-term" });
 
 export const metadata: Metadata = {
-  title: "Natnael Sisay — Full-Stack Developer",
-  description:
-    "Full-stack developer who researches before building and ships quality software, solo or with a team.",
+  title: "Natnael Sisay",
+  description: "Go backends and the web and mobile apps that run on them. Fintech at Pitron Tech Solutions, Addis Ababa.",
 };
 
 export default function RootLayout({
@@ -20,7 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${display.variable} ${term.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${term.variable}`}>
       {/* Extensions like ColorZilla add attributes to <body> before React loads. */}
       <body className="min-h-screen antialiased" suppressHydrationWarning>
         {children}

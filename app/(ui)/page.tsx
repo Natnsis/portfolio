@@ -1,5 +1,5 @@
-import { Bento } from "@/components/site/Bento";
+import { Home } from "@/components/site/Home";
 
-const page = () => <Bento />;
+const page = () => <Home />;
 
 export default page;

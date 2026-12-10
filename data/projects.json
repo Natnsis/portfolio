@@ -1,8 +1,16 @@
 [
   {
     "title": "DevFolio (FolioHub)",
-    "categories": ["Full Stack", "Web Apps", "Golang"],
-    "tags": ["Go", "SvelteKit", "PostgreSQL"],
+    "categories": [
+      "Full Stack",
+      "Web Apps",
+      "Golang"
+    ],
+    "tags": [
+      "Go",
+      "SvelteKit",
+      "PostgreSQL"
+    ],
     "image": "https://res.cloudinary.com/dp1o87p4c/image/upload/v1789833367/9b049162-9b29-4264-99c7-92aaea2c2a23.png",
     "meta": "Personal · 2026 · Full-stack developer",
     "live": false,
@@ -14,8 +22,19 @@
   },
   {
     "title": "SnipStack",
-    "categories": ["Full Stack", "Web Apps", "Next.js", "React", "Golang", "Tools"],
-    "tags": ["Go", "Next.js", "MCP"],
+    "categories": [
+      "Full Stack",
+      "Web Apps",
+      "Next.js",
+      "React",
+      "Golang",
+      "Tools"
+    ],
+    "tags": [
+      "Go",
+      "Next.js",
+      "MCP"
+    ],
     "image": "https://res.cloudinary.com/dp1o87p4c/image/upload/v1789833316/f9741610-cec5-4b44-93be-55320ec05378.png",
     "meta": "Personal · 2026 · Full-stack developer",
     "live": false,
@@ -27,8 +46,17 @@
   },
   {
     "title": "2026 Christmas",
-    "categories": ["Landing Pages", "Web Apps", "Next.js", "React"],
-    "tags": ["Next.js", "Framer Motion", "TypeScript"],
+    "categories": [
+      "Landing Pages",
+      "Web Apps",
+      "Next.js",
+      "React"
+    ],
+    "tags": [
+      "Next.js",
+      "Framer Motion",
+      "TypeScript"
+    ],
     "image": "https://res.cloudinary.com/dp1o87p4c/image/upload/v1789834400/045586bf-c066-4319-934d-89550f40c648.png",
     "meta": "Personal · 2026 · Frontend developer",
     "live": true,
@@ -40,8 +68,17 @@
   },
   {
     "title": "Solaris",
-    "categories": ["Landing Pages", "Web Apps", "Next.js", "React"],
-    "tags": ["Next.js", "Three.js", "Tailwind CSS"],
+    "categories": [
+      "Landing Pages",
+      "Web Apps",
+      "Next.js",
+      "React"
+    ],
+    "tags": [
+      "Next.js",
+      "Three.js",
+      "Tailwind CSS"
+    ],
     "image": "https://res.cloudinary.com/dp1o87p4c/image/upload/v1789834328/ec5396b0-d001-4ebd-87a4-a464fb7f5e17.png",
     "meta": "Freelance · 2026 · Frontend developer",
     "live": true,
@@ -52,8 +89,17 @@
   },
   {
     "title": "Prime Capital",
-    "categories": ["Landing Pages", "Web Apps", "Next.js", "React"],
-    "tags": ["Next.js", "TanStack Query", "TypeScript"],
+    "categories": [
+      "Landing Pages",
+      "Web Apps",
+      "Next.js",
+      "React"
+    ],
+    "tags": [
+      "Next.js",
+      "TanStack Query",
+      "TypeScript"
+    ],
     "image": "https://res.cloudinary.com/dp1o87p4c/image/upload/v1789834278/4d3a76f9-8fce-41b2-a314-18bf5d157a10.png",
     "meta": "Freelance · 2026 · Frontend developer",
     "live": true,
@@ -65,8 +111,17 @@
   },
   {
     "title": "Flowery Invitation",
-    "categories": ["Landing Pages", "Web Apps", "Next.js", "React"],
-    "tags": ["Next.js", "Tailwind CSS", "Docker"],
+    "categories": [
+      "Landing Pages",
+      "Web Apps",
+      "Next.js",
+      "React"
+    ],
+    "tags": [
+      "Next.js",
+      "Tailwind CSS",
+      "Docker"
+    ],
     "image": "https://res.cloudinary.com/dp1o87p4c/image/upload/v1789834250/6d00be45-d5cc-4950-aed0-9c4dda0637aa.png",
     "meta": "Freelance · 2026 · Frontend developer",
     "live": true,
@@ -78,8 +133,18 @@
   },
   {
     "title": "Node Solutions",
-    "categories": ["Landing Pages", "Web Apps", "Full Stack", "Next.js", "React"],
-    "tags": ["Next.js", "pdf-lib", "Zod"],
+    "categories": [
+      "Landing Pages",
+      "Web Apps",
+      "Full Stack",
+      "Next.js",
+      "React"
+    ],
+    "tags": [
+      "Next.js",
+      "pdf-lib",
+      "Zod"
+    ],
     "image": "https://res.cloudinary.com/dp1o87p4c/image/upload/v1789834182/bcfe3593-9e23-4e3b-84d1-5c4224f6ccb5.png",
     "meta": "Freelance · 2026 · Full-stack developer",
     "live": true,
@@ -91,8 +156,17 @@
   },
   {
     "title": "Yehulu Wallet",
-    "categories": ["Landing Pages", "Web Apps", "Next.js", "React"],
-    "tags": ["Next.js", "TypeScript", "Tailwind CSS"],
+    "categories": [
+      "Landing Pages",
+      "Web Apps",
+      "Next.js",
+      "React"
+    ],
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
     "image": "https://res.cloudinary.com/dp1o87p4c/image/upload/v1789832681/bc13239f-bec2-4387-a428-e495bd4a1ef7.png",
     "meta": "Freelance · 2026 · Frontend developer",
     "live": true,
@@ -104,8 +178,17 @@
   },
   {
     "title": "Nobel Lemat",
-    "categories": ["Landing Pages", "Web Apps", "Next.js", "React"],
-    "tags": ["Next.js", "jQuery", "Bootstrap"],
+    "categories": [
+      "Landing Pages",
+      "Web Apps",
+      "Next.js",
+      "React"
+    ],
+    "tags": [
+      "Next.js",
+      "jQuery",
+      "Bootstrap"
+    ],
     "image": "https://res.cloudinary.com/dp1o87p4c/image/upload/v1789834131/777739da-e7b2-4239-af7d-218b028a9dfc.png",
     "meta": "Freelance · 2026 · Frontend developer",
     "live": true,
@@ -117,8 +200,18 @@
   },
   {
     "title": "Mereb Landing",
-    "categories": ["Landing Pages", "Web Apps", "Full Stack", "Next.js", "React"],
-    "tags": ["Next.js", "Strapi CMS", "TypeScript"],
+    "categories": [
+      "Landing Pages",
+      "Web Apps",
+      "Full Stack",
+      "Next.js",
+      "React"
+    ],
+    "tags": [
+      "Next.js",
+      "Strapi CMS",
+      "TypeScript"
+    ],
     "image": "https://res.cloudinary.com/dp1o87p4c/image/upload/v1789832996/1f0fd01d-e08a-47fa-8152-231c2366671b.png",
     "meta": "Freelance · 2026 · Full-stack developer",
     "live": true,
@@ -130,8 +223,15 @@
   },
   {
     "title": "Capsule",
-    "categories": ["Mobile Apps", "Flutter"],
-    "tags": ["Flutter", "sqflite", "local_auth"],
+    "categories": [
+      "Mobile Apps",
+      "Flutter"
+    ],
+    "tags": [
+      "Flutter",
+      "sqflite",
+      "local_auth"
+    ],
     "image": "https://res.cloudinary.com/dp1o87p4c/image/upload/v1789831624/mock_scmhdk.png",
     "meta": "Personal · 2026 · Mobile developer",
     "live": true,
@@ -143,8 +243,18 @@
   },
   {
     "title": "PlantPal",
-    "categories": ["Mobile Apps", "Flutter", "Full Stack", "Golang", "Bots"],
-    "tags": ["Flutter", "Go", "Gemini API"],
+    "categories": [
+      "Mobile Apps",
+      "Flutter",
+      "Full Stack",
+      "Golang",
+      "Bots"
+    ],
+    "tags": [
+      "Flutter",
+      "Go",
+      "Gemini API"
+    ],
     "image": "https://res.cloudinary.com/dp1o87p4c/image/upload/v1789831607/Group_4_bhxwrp.png",
     "meta": "Personal · 2026 · Full-stack developer",
     "live": true,
@@ -156,8 +266,15 @@
   },
   {
     "title": "Linksy (Qontact)",
-    "categories": ["Mobile Apps", "React Native"],
-    "tags": ["Expo", "React Native", "NativeWind"],
+    "categories": [
+      "Mobile Apps",
+      "React Native"
+    ],
+    "tags": [
+      "Expo",
+      "React Native",
+      "NativeWind"
+    ],
     "image": "https://res.cloudinary.com/dp1o87p4c/image/upload/v1789831567/Group_2_icwjeq.png",
     "meta": "Personal · 2026 · Mobile developer",
     "live": false,
@@ -168,8 +285,16 @@
   },
   {
     "title": "Poster Boi (Watermark Bot)",
-    "categories": ["Bots", "Tools", "Full Stack"],
-    "tags": ["Telegraf", "Cloudflare Workers", "Gemini API"],
+    "categories": [
+      "Bots",
+      "Tools",
+      "Full Stack"
+    ],
+    "tags": [
+      "Telegraf",
+      "Cloudflare Workers",
+      "Gemini API"
+    ],
     "image": "https://res.cloudinary.com/dp1o87p4c/image/upload/v1789837950/Group_2_1_cijuew.png",
     "meta": "Personal · 2026 · Full-stack developer",
     "live": true,
@@ -181,8 +306,14 @@
   },
   {
     "title": "Nati-Vim",
-    "categories": ["Tools"],
-    "tags": ["Neovim", "Lua", "LazyVim"],
+    "categories": [
+      "Tools"
+    ],
+    "tags": [
+      "Neovim",
+      "Lua",
+      "LazyVim"
+    ],
     "image": "https://res.cloudinary.com/dp1o87p4c/image/upload/v1789840967/Group_2_2_ud8hjv.png",
     "meta": "Personal · 2026 · Creator",
     "live": false,
@@ -190,5 +321,63 @@
     "summary": "A personal Neovim configuration built on LazyVim, with a custom startup dashboard, curated language support, and colorschemes that hot-reload with the OS theme.",
     "story": "Nati-Vim is my personal Neovim configuration, built on top of LazyVim and kept in a dedicated dotfiles-style repo mirroring my active ~/.config/nvim setup. It layers a custom 'Nati-Vim' startup dashboard, curated language support (TypeScript, Go, Rust, Dart, HTML/CSS), and a set of hand-picked plugins for file navigation, formatting, and quick file-jumping on top of LazyVim's defaults. It integrates with Omarchy's theme system so the colorscheme hot-reloads across around 20 bundled themes whenever the OS theme changes, and includes an OSC 52-based clipboard that works transparently over SSH and tmux. It is built for my own day-to-day editing workflow across web, Go, and Rust projects.",
     "built": "Neovim configured in Lua, built on lazy.nvim for plugin management with LazyVim as the base distribution. LSP, completion, formatting and linting run through Treesitter, nvim-lspconfig, mason.nvim/mason-lspconfig.nvim, blink.cmp, conform.nvim and nvim-lint. Editor UI and UX come from neo-tree.nvim, grapple.nvim, flash.nvim, mini.nvim (align, ai, icons, pairs), bufferline.nvim, noice.nvim, gitsigns.nvim, trouble.nvim and persistence.nvim, with snacks.nvim covering the dashboard, picker and scrolling. rustaceanvim and crates.nvim handle Rust, and nvim-ts-autotag covers HTML/CSS. Around 20 bundled colorschemes (Tokyonight, Gruvbox, Kanagawa and others) are wired to Omarchy's theme system for live hot-reload, and StyLua formats the Lua config itself."
+  },
+  {
+    "title": "Mereb gateway",
+    "categories": [
+      "Golang"
+    ],
+    "tags": [
+      "Go",
+      "Microservices"
+    ],
+    "meta": "Work · 2026 · Backend developer",
+    "status": "In production",
+    "live": false,
+    "summary": "My side of a payment gateway integration with an MFI's core banking: loan repayments, savings deposits, bulk account verification and bulk payouts.",
+    "story": "Built at Pitron Tech Solutions on the fintech team. The gateway talks to a microfinance institution's core banking system to handle loan repayments, savings deposits, bulk account verification and bulk payouts. It is in production.",
+    "built": "Go microservices."
+  },
+  {
+    "title": "PrepPlus",
+    "categories": [
+      "Full Stack",
+      "Web Apps",
+      "Mobile Apps",
+      "Flutter",
+      "Golang"
+    ],
+    "tags": [
+      "Go",
+      "Flutter",
+      "SvelteKit",
+      "Neon"
+    ],
+    "meta": "Personal · 2026 · Full-stack developer",
+    "status": "Live, free for students",
+    "live": true,
+    "liveUrl": "https://prepplus.nasi.work",
+    "summary": "Exam prep for Ethiopian students, from grade 12 to university exit exams: mock exams with real exam rules, notes for every year, and progress tracking.",
+    "story": "Exam prep for Ethiopian students, from grade 12 to university exit exams. Students take mock exams under real exam rules, read notes for every year, and track their progress. It is live and free for students.",
+    "built": "A Go backend on a Neon database, a SvelteKit website and a Flutter app."
+  },
+  {
+    "title": "Surge",
+    "hidden": true,
+    "categories": [
+      "Tools"
+    ],
+    "tags": [
+      "Rust",
+      "Axum",
+      "SeaORM",
+      "FFmpeg"
+    ],
+    "meta": "Personal · 2026 · Creator",
+    "status": "Active development",
+    "live": false,
+    "summary": "A self-hostable media SDK: drop it into your stack and get uploads, streaming, live ingest from OBS or a camera, and recording while you stream.",
+    "story": "A self-hostable, open-source media SDK. Drop it into your stack and get uploads, streaming, live ingest from OBS or a camera, and recording while you stream. It is in active development.",
+    "built": "Rust with Axum and SeaORM, and FFmpeg for the media work."
   }
 ]
