@@ -9,7 +9,20 @@ import { a, C, d, echoLine, g, L, type Line, ok, r, type Seg, T, type TextLine, 
 import { complete, type Ctx, exec, newCtx, SECRETS, tilde, welcome } from "./terminal/shell";
 
 const FLOW = ["your name", "email", "message"];
-const CHIPS = ["help", "ls -a", "projects", "about", "work", "secrets", "contact", "resume", "clear"];
+// The function-key row: label → command.
+const KEYS: [string, string][] = [
+  ["Help", "help"],
+  ["Ls", "ls -a"],
+  ["Projects", "projects"],
+  ["About", "about"],
+  ["Work", "work"],
+  ["Certs", "certs"],
+  ["Contact", "contact"],
+  ["Resume", "resume"],
+  ["Secret", "secrets"],
+  ["Clear", "clear"],
+];
+const CHIPS = KEYS.map(([, c]) => c);
 const SECRETS_KEY = "nasi-secrets";
 const MAX_BLOCKS = 80;
 
@@ -618,8 +631,8 @@ export default class Terminal extends Component<{ showChips?: boolean; onClose: 
         </div>
 
         {chips && (
-          <div style={{ flex: "none", display: "flex", flexWrap: "wrap", gap: 6, padding: "8px 14px", borderTop: `1px solid ${C.line}` }}>
-            {CHIPS.map((c, i) => {
+          <div style={{ flex: "none", display: "flex", flexWrap: "wrap", rowGap: 4, padding: "0 0 2px", background: "#030503" }}>
+            {KEYS.map(([label, c], i) => {
               const on = normal && sel === chipBase + i;
               return (
                 <span
@@ -630,10 +643,10 @@ export default class Terminal extends Component<{ showChips?: boolean; onClose: 
                     if (!normal) this.toInsert();
                     this.run(c);
                   }}
-                  className="term-chip"
-                  style={on ? { background: C.accent, borderColor: C.accent, color: C.ink, fontWeight: 700 } : undefined}
+                  className="term-key"
                 >
-                  {c}
+                  <span className="term-key-n">{i + 1}</span>
+                  <span className="term-key-label">{label}</span>
                 </span>
               );
             })}

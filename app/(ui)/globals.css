@@ -1,69 +1,39 @@
 @import "tailwindcss";
 
-/* Warm paper bento: one sand-colored sheet split into cells by hairlines, one ink-black
-   panel, one lavender cell, near-black text. "paper" is light text on
-   dark surfaces and "ink" dark text; "amber" is the dark button color. */
+/* Fono: one light theme. Pale sage paper, near-black ink for text, hairlines and
+   filled controls, grey for anything switched off or secondary. */
 :root {
-  --dk-room: #e9e3dc;
-  --dk-wood: #efeae4;
-  --dk-wood-2: #e2dbd2;
-  --dk-line: #a59c92;
-  --dk-cream: #1d1b19;
-  --dk-mute: #6e675f;
-  --dk-faint: #958d84;
-  --dk-amber: #232120;
-  --dk-amber-deep: #000000;
-  --dk-sage: #1d1b19;
-  --dk-live: #2fb35a;
-  --dk-lilac: #e3ddf0;
-  --dk-panel: #1d1c1b;
-  --dk-paper: #f4f0eb;
-  --dk-ink: #1d1b19;
+  --n-bg: #eaeee4;
+  --n-well: #dfe4d8;
+  --n-ink: #1e1f1e;
+  --n-muted: #4a4d48;
+  --n-muted2: #8e918a;
+  --n-ring: #b9bdb3;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-dk-room: var(--dk-room);
-  --color-dk-wood: var(--dk-wood);
-  --color-dk-wood-2: var(--dk-wood-2);
-  --color-dk-line: var(--dk-line);
-  --color-dk-cream: var(--dk-cream);
-  --color-dk-mute: var(--dk-mute);
-  --color-dk-faint: var(--dk-faint);
-  --color-dk-amber: var(--dk-amber);
-  --color-dk-amber-deep: var(--dk-amber-deep);
-  --color-dk-sage: var(--dk-sage);
-  --color-dk-live: var(--dk-live);
-  --color-dk-lilac: var(--dk-lilac);
-  --color-dk-panel: var(--dk-panel);
-  --color-dk-paper: var(--dk-paper);
-  --color-dk-ink: var(--dk-ink);
-  --font-sans: var(--font-dk-sans), system-ui, sans-serif;
-  --font-mono: var(--font-dk-sans), system-ui, sans-serif;
-  --font-display: var(--font-dk-display), var(--font-dk-sans), sans-serif;
+  --color-n-bg: var(--n-bg);
+  --color-n-well: var(--n-well);
+  --color-n-ink: var(--n-ink);
+  --color-n-muted: var(--n-muted);
+  --color-n-muted2: var(--n-muted2);
+  --color-n-ring: var(--n-ring);
+  --font-sans: var(--font-n-sans), system-ui, sans-serif;
+  --font-code: var(--font-n-code), ui-monospace, monospace;
   --font-term: var(--font-term), ui-monospace, monospace;
-  /* The project book: Unbounded titles, Inter reading text. */
-  --font-serif: var(--font-display);
-  --font-read: var(--font-sans);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: light;
-  }
-  /* Wide screens: the page is one screen tall, and every size is in rem, so the root size
-     follows whichever of width or height runs out first. 16px at 1440 x 1066. */
-  @media (min-width: 768px) {
-    html {
-      font-size: clamp(8px, min(1.111vw, 1.5vh), 22px);
-    }
   }
   body {
     margin: 0;
     overflow-x: clip;
     font-family: var(--font-sans);
-    color: var(--dk-cream);
-    background-color: var(--dk-room);
+    color: var(--n-ink);
+    background-color: var(--n-bg);
     -webkit-font-smoothing: antialiased;
   }
   a {
@@ -74,30 +44,8 @@
     cursor: pointer;
   }
   ::selection {
-    background: var(--dk-lilac);
-    color: var(--dk-cream);
-  }
-}
-
-@layer base {
-  .font-serif {
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-}
-
-/* The badge's ring of text turns slowly, once every 24 seconds. */
-@keyframes dk-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Popups (project, lists) rise in slightly. */
-@keyframes dk-open {
-  from {
-    opacity: 0;
-    transform: translateY(6px) scale(0.985);
+    background: var(--n-ink);
+    color: var(--n-bg);
   }
 }
 
@@ -114,13 +62,13 @@
 }
 
 /* ---------- terminal drawer (components/site/TerminalDrawer.tsx) ----------
-   A green phosphor screen sliding in from the right. Colors match C in
+   A green phosphor screen rising from the bottom, over the page. Colors match C in
    components/terminal/lines.ts. */
 .term-glow {
   text-shadow: 0 0 6px rgba(90, 255, 140, 0.45);
 }
 .term-drawer .term-panel {
-  box-shadow: -30px 0 80px -20px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 -30px 80px rgba(0, 0, 0, 0.75);
   animation: term-slide-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .term-drawer .term-backdrop {
@@ -134,12 +82,12 @@
 }
 @keyframes term-slide-in {
   from {
-    transform: translateX(100%);
+    transform: translateY(100%);
   }
 }
 @keyframes term-slide-out {
   to {
-    transform: translateX(100%);
+    transform: translateY(100%);
   }
 }
 @keyframes term-fade-in {
@@ -189,23 +137,45 @@
 .term-input::placeholder {
   color: #2f6b42;
 }
-.term-chip {
-  border: 1px solid #1f5a32;
-  border-radius: 4px;
-  padding: 0 9px;
-  font-size: 17px;
+/* The command row: numbered function keys, "1 Help", "2 Ls"… */
+/* Five to a row on phones, all ten in one row from tablets up. */
+.term-key {
+  flex: 1 1 20%;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: stretch;
+  font-size: 20px;
+  line-height: 1;
   cursor: pointer;
-  color: #6fe08c;
-  background: transparent;
-  transition:
-    background-color 0.15s,
-    border-color 0.15s,
-    color 0.15s;
+  color: #66ff8c;
+  text-shadow: none;
 }
-.term-chip:hover {
-  border-color: #8cff9f;
-  background: rgba(140, 255, 159, 0.1);
-  color: #d2ffdc;
+@media (min-width: 768px) {
+  .term-key {
+    flex-basis: 0;
+  }
+}
+.term-key-n {
+  display: flex;
+  align-items: center;
+  padding: 0 4px 0 10px;
+}
+.term-key-label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  margin-right: 6px;
+  padding: 0 8px;
+  background: #33ff66;
+  color: #050a06;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+.term-key:hover .term-key-label,
+.term-key[data-chip-sel="1"] .term-key-label {
+  background: #a6ffbf;
 }
 .term-drawer ::selection {
   background: #8cff9f;
