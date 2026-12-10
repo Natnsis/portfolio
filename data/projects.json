@@ -46,7 +46,6 @@
   },
   {
     "title": "2026 Christmas",
-    "hidden": true,
     "categories": [
       "Landing Pages",
       "Web Apps",
@@ -69,7 +68,6 @@
   },
   {
     "title": "Solaris",
-    "hidden": true,
     "categories": [
       "Landing Pages",
       "Web Apps",
@@ -113,7 +111,6 @@
   },
   {
     "title": "Flowery Invitation",
-    "hidden": true,
     "categories": [
       "Landing Pages",
       "Web Apps",
@@ -136,7 +133,6 @@
   },
   {
     "title": "Node Solutions",
-    "hidden": true,
     "categories": [
       "Landing Pages",
       "Web Apps",
@@ -160,7 +156,6 @@
   },
   {
     "title": "Yehulu Wallet",
-    "hidden": true,
     "categories": [
       "Landing Pages",
       "Web Apps",
@@ -183,7 +178,6 @@
   },
   {
     "title": "Nobel Lemat",
-    "hidden": true,
     "categories": [
       "Landing Pages",
       "Web Apps",
@@ -272,7 +266,6 @@
   },
   {
     "title": "Linksy (Qontact)",
-    "hidden": true,
     "categories": [
       "Mobile Apps",
       "React Native"
@@ -313,7 +306,6 @@
   },
   {
     "title": "Nati-Vim",
-    "hidden": true,
     "categories": [
       "Tools"
     ],
@@ -371,6 +363,7 @@
   },
   {
     "title": "Surge",
+    "hidden": true,
     "categories": [
       "Tools"
     ],

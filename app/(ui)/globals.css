@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
-/* Fono: one light theme. Pale sage paper, near-black ink for text, hairlines and
-   filled controls, grey for anything switched off or secondary. */
+/* One light theme. Warm paper, near-black ink for headings and filled controls, dark
+   grey body text, lighter greys for labels and dividers. */
 :root {
-  --n-bg: #eaeee4;
-  --n-well: #dfe4d8;
-  --n-ink: #1e1f1e;
-  --n-muted: #4a4d48;
-  --n-muted2: #8e918a;
-  --n-ring: #b9bdb3;
+  --n-bg: #f4f1ea;
+  --n-paper: #f6f4ee;
+  --n-well: #e6e1d7;
+  --n-well-hover: #ded8cc;
+  --n-ink: #111111;
+  --n-text: #333333;
+  --n-muted: #5c5c5c;
+  --n-faint: #beb8ad;
   color-scheme: light;
 }
 
 @theme inline {
   --color-n-bg: var(--n-bg);
+  --color-n-paper: var(--n-paper);
   --color-n-well: var(--n-well);
   --color-n-ink: var(--n-ink);
+  --color-n-text: var(--n-text);
   --color-n-muted: var(--n-muted);
-  --color-n-muted2: var(--n-muted2);
-  --color-n-ring: var(--n-ring);
-  --font-sans: var(--font-n-sans), system-ui, sans-serif;
-  --font-code: var(--font-n-code), ui-monospace, monospace;
+  --color-n-faint: var(--n-faint);
+  --font-sans: var(--font-n-sans), "Futura", system-ui, sans-serif;
   --font-term: var(--font-term), ui-monospace, monospace;
 }
 
@@ -32,7 +34,7 @@
     margin: 0;
     overflow-x: clip;
     font-family: var(--font-sans);
-    color: var(--n-ink);
+    color: var(--n-text);
     background-color: var(--n-bg);
     -webkit-font-smoothing: antialiased;
   }
@@ -59,6 +61,136 @@
     animation-duration: 0s !important;
     transition-duration: 0s !important;
   }
+}
+
+/* ---------- home (components/site/Home.tsx) ---------- */
+.u-hover:hover,
+.navbtn:hover,
+.tagbtn:hover,
+.clearbtn:hover,
+.mrow:hover .dl {
+  color: var(--n-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.navbtn:focus-visible,
+.tagbtn:focus-visible,
+.chip:focus-visible,
+.clearbtn:focus-visible,
+.peekbtn:focus-visible,
+.ico:focus-visible,
+.mbtn:focus-visible {
+  outline: 1px solid var(--n-ink);
+  outline-offset: 4px;
+}
+
+/* A project's mockup lifts and tilts on hover, and "View details" rises in. */
+.proj .stage {
+  transition: background-color 0.4s ease;
+}
+.proj:hover .stage,
+.proj:has(.peekbtn:focus-visible) .stage {
+  background-color: var(--n-well-hover);
+}
+.proj .device {
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.proj:hover .device,
+.proj:has(.peekbtn:focus-visible) .device {
+  transform: translateY(-10px) rotate(-2deg);
+  box-shadow: 0 36px 64px rgba(17, 17, 17, 0.22);
+}
+.proj .peek {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+.proj:hover .peek,
+.peekbtn:focus-visible .peek {
+  opacity: 1;
+  transform: none;
+}
+.ico {
+  transition: background-color 0.2s ease;
+}
+.ico:hover {
+  background-color: var(--n-well);
+}
+
+/* A filter chip shows its × on hover. */
+.chip {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    gap 0.2s ease;
+}
+.chip .x {
+  width: 0;
+  opacity: 0;
+  transition:
+    width 0.2s ease,
+    opacity 0.2s ease;
+}
+.chip:hover,
+.chip:focus-visible {
+  background-color: var(--n-ink);
+  color: var(--n-paper);
+  gap: 8px;
+}
+.chip:hover .x,
+.chip:focus-visible .x {
+  width: 12px;
+  opacity: 1;
+}
+/* Touch screens can't hover, so "View details" stays shown there. */
+@media (hover: none) and (pointer: coarse) {
+  .proj .peek {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Seat map (SeatMap in HomeClient.tsx): a seat lifts on hover and names its project. */
+.seat:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+.seat-tip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--n-ink);
+  color: var(--n-paper);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(4px, -50%);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+.seat:hover .seat-tip,
+.seat:focus-visible .seat-tip,
+.tiphost:hover .seat-tip,
+.tiphost:focus-visible .seat-tip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+.seat:focus-visible,
+.tiphost:focus-visible {
+  outline: 1px solid var(--n-ink);
+  outline-offset: 2px;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 /* ---------- terminal drawer (components/site/TerminalDrawer.tsx) ----------

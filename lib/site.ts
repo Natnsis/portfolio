@@ -20,6 +20,8 @@ export const EMAIL = "nsisay49@gmail.com";
 export const RESUME_URL = "/resume.pdf";
 export const PORTRAIT_URL = "/avatar.png";
 
+export const GITHUB_URL = "https://github.com/Natnsis";
+
 export const SOCIALS = [
   { label: "GitHub", href: "https://github.com/Natnsis" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/natnael-sisay-orcadev/" },
