@@ -79,6 +79,7 @@
 .clearbtn:focus-visible,
 .peekbtn:focus-visible,
 .ico:focus-visible,
+.slidebtn:focus-visible,
 .mbtn:focus-visible {
   outline: 1px solid var(--n-ink);
   outline-offset: 4px;
@@ -119,6 +120,17 @@
 }
 .ico:hover {
   background-color: var(--n-well);
+}
+
+/* A card's carousel arrows fill in on hover. */
+.slidebtn {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.slidebtn:hover {
+  background-color: var(--n-ink);
+  color: var(--n-paper);
 }
 
 /* A filter chip shows its × on hover. */

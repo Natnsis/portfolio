@@ -1,5 +1,12 @@
 import projectsData from "@/data/projects.json";
 
+// One screenshot on a card. A page shot is drawn in a browser window, a bare phone
+// screen in a phone, and an already composed mockup ("none") as it is.
+export interface Shot {
+  src: string;
+  frame?: "browser" | "phone" | "none";
+}
+
 export interface Project {
   title: string;
   // Kept in the file but left off the site and the terminal.
@@ -7,6 +14,10 @@ export interface Project {
   categories: string[];
   tags: string[];
   image?: string;
+  // The card's carousel, used in place of `image` when given.
+  shots?: Shot[];
+  // A small mark shown beside the title.
+  logo?: string;
   meta: string;
   // Shown instead of "Live" / "Source only", e.g. "In production".
   status?: string;
