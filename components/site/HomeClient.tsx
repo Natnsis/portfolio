@@ -3,6 +3,8 @@
 import {
   ArrowUp,
   CaretDown,
+  CaretLeft,
+  CaretRight,
   DeviceMobile,
   DownloadSimple,
   GithubLogo,
@@ -20,6 +22,7 @@ import {
   PROJECTS,
   projectStatus,
   type Project,
+  type Shot,
 } from "@/lib/projects";
 import { EMAIL, SOCIALS } from "@/lib/site";
 import TerminalButton from "./TerminalDrawer";
@@ -224,31 +227,53 @@ export const SiteNav = () => {
 };
 
 // What sits on a project's stage: a phone for mobile apps, a browser window for
-// everything else, or the image itself when it is already a composed mockup.
-const Mockup = ({ p }: { p: Project }) => {
-  const src = imageAt(p.image, 1000);
-  const app =
-    p.categories.includes("Mobile Apps") || p.categories.includes("Bots");
+// everything else, or the image itself when it is already a composed mockup. A
+// `shot` from the project's carousel says which frame it wants.
+const Mockup = ({ p, shot }: { p: Project; shot?: Shot }) => {
+  const src = shot ? shot.src : imageAt(p.image, 1000);
+  const frame =
+    shot?.frame ??
+    (shot
+      ? "browser"
+      : p.categories.includes("Mobile Apps") || p.categories.includes("Bots")
+        ? src
+          ? "none"
+          : "phone"
+        : "browser");
   const blank = (
     <span className="px-4 text-center text-[22px] font-light tracking-[0.02em] text-n-muted">
       {p.title}
     </span>
   );
-  if (src && app)
+  if (src && frame === "none")
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={src}
         alt=""
         loading="lazy"
-        className="device max-h-[82%] max-w-[88%] rounded-[8px] shadow-[0_24px_48px_rgba(17,17,17,0.14)]"
+        className={`device max-h-[82%] max-w-[88%] ${
+          shot
+            ? "!shadow-none drop-shadow-[0_24px_32px_rgba(17,17,17,0.18)]"
+            : "rounded-[8px] shadow-[0_24px_48px_rgba(17,17,17,0.14)]"
+        }`}
       />
     );
-  if (app)
+  if (frame === "phone")
     return (
       <div className="device w-[168px] max-sm:w-[136px] rounded-[30px] bg-n-ink p-1.5 shadow-[0_24px_48px_rgba(17,17,17,0.18)]">
-        <div className="flex aspect-[9/19.5] items-center justify-center rounded-[24px] bg-n-paper">
-          {blank}
+        <div className="flex aspect-[9/19.5] items-center justify-center overflow-hidden rounded-[24px] bg-n-paper">
+          {src ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={src}
+              alt=""
+              loading="lazy"
+              className="h-full w-full object-cover object-top"
+            />
+          ) : (
+            blank
+          )}
         </div>
       </div>
     );
@@ -273,6 +298,47 @@ const Mockup = ({ p }: { p: Project }) => {
         )}
       </div>
     </div>
+  );
+};
+
+// A card's screenshots, one at a time. Only the arrows at the edges move it.
+const Carousel = ({ p, shots }: { p: Project; shots: Shot[] }) => {
+  const [at, setAt] = useState(0);
+  const go = (d: number) => setAt((i) => (i + d + shots.length) % shots.length);
+  return (
+    <>
+      <div
+        className="absolute inset-0 flex transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)]"
+        style={{ transform: `translateX(-${at * 100}%)` }}
+      >
+        {shots.map((s, i) => (
+          <div
+            key={s.src}
+            aria-hidden={i !== at}
+            className="flex h-full w-full shrink-0 items-center justify-center"
+          >
+            <Mockup p={p} shot={s} />
+          </div>
+        ))}
+      </div>
+      {[
+        { d: -1, label: "Previous screenshot", Icon: CaretLeft, side: "left-3" },
+        { d: 1, label: "Next screenshot", Icon: CaretRight, side: "right-3" },
+      ].map(({ d, label, Icon, side }) => (
+        <button
+          key={d}
+          type="button"
+          aria-label={`${label} of ${p.title}`}
+          onClick={() => go(d)}
+          className={`slidebtn absolute top-1/2 ${side} z-[3] grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-n-paper text-n-ink shadow-[0_6px_16px_rgba(17,17,17,0.12)]`}
+        >
+          <Icon size={16} />
+        </button>
+      ))}
+      <span className="absolute right-4 bottom-4 z-[3] rounded-full bg-n-paper px-2.5 py-1 text-[12px] leading-none tracking-[0.08em] text-n-ink">
+        {at + 1} / {shots.length}
+      </span>
+    </>
   );
 };
 
@@ -440,11 +506,19 @@ const Card = ({
             View details
           </span>
         </button>
-        <Mockup p={p} />
+        {p.shots && p.shots.length > 1 ? (
+          <Carousel p={p} shots={p.shots} />
+        ) : (
+          <Mockup p={p} shot={p.shots?.[0]} />
+        )}
       </div>
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="m-0 text-[17px] font-medium tracking-[0.04em] text-n-ink">
+          <h3 className="m-0 flex items-center gap-2.5 text-[17px] font-medium tracking-[0.04em] text-n-ink">
+            {p.logo && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={p.logo} alt="" className="h-5 w-auto" />
+            )}
             {p.title}
           </h3>
           <span className="shrink-0 rounded-full border border-n-text px-3 py-[5px] text-[12px] leading-none tracking-[0.08em]">
@@ -611,7 +685,11 @@ export const ProjectList = () => {
             <span className="text-[12px] uppercase tracking-[0.14em] text-n-muted">
               {shown?.meta}
             </span>
-            <span className="text-[30px] font-light leading-[1.15] tracking-[0.03em] text-n-ink">
+            <span className="flex items-center gap-3 text-[30px] font-light leading-[1.15] tracking-[0.03em] text-n-ink">
+              {shown?.logo && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={shown.logo} alt="" className="h-8 w-auto" />
+              )}
               {shown?.title}
             </span>
             {RULE}
@@ -619,6 +697,22 @@ export const ProjectList = () => {
         }
       >
         <p className="m-0">{shown?.story}</p>
+        {shown?.shots && shown.shots.length > 1 && (
+          // One row at a fixed height, so wide page shots and tall phone screens sit
+          // side by side; it scrolls sideways when they don't fit.
+          <div className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-2">
+            {shown.shots.slice(1).map(({ src }) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={src}
+                src={src}
+                alt=""
+                loading="lazy"
+                className="h-[200px] w-auto shrink-0 rounded-[8px] bg-n-well"
+              />
+            ))}
+          </div>
+        )}
         <div className="flex flex-col gap-3">
           <span className={LABEL}>Built with</span>
           <span>{shown?.built}</span>

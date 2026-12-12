@@ -1,6 +1,6 @@
 [
   {
-    "title": "DevFolio (FolioHub)",
+    "title": "DevFolio",
     "categories": [
       "Full Stack",
       "Web Apps",
@@ -11,13 +11,25 @@
       "SvelteKit",
       "PostgreSQL"
     ],
-    "image": "https://res.cloudinary.com/dp1o87p4c/image/upload/v1789833367/9b049162-9b29-4264-99c7-92aaea2c2a23.png",
+    "image": "/projects/devfolio.webp",
+    "shots": [
+      {
+        "src": "/projects/devfolio.webp"
+      },
+      {
+        "src": "/projects/devfolio-feed.webp"
+      },
+      {
+        "src": "/projects/devfolio-ai-studio.webp"
+      }
+    ],
+    "logo": "/projects/devfolio-logo.png",
     "meta": "Personal · 2026 · Full-stack developer",
-    "live": false,
-    "liveUrl": "https://example.com",
+    "live": true,
+    "liveUrl": "https://devfolio.nasi.work",
     "githubUrl": "https://github.com/Natnsis/Rate-My-Protfolio.git",
-    "summary": "A social platform where developers post portfolio projects and get rated on UI, UX and code quality.",
-    "story": "I wanted a place where developers could get real feedback on their portfolios instead of guessing whether a project actually reads well to a hiring manager. DevFolio lets you submit a project as versioned iterations (screenshots, a live URL and notes per revision) and put it in front of a community that rates it on UI, UX and code quality. It grew into more than a feedback board: likes, comments, longer-form community 'roasts', a leaderboard and top-stack rankings, plus an AI Studio that generates a structured, scored review you can share. It is the tool I wished existed the first time I was not sure if my portfolio was actually any good.",
+    "summary": "Post every version of your portfolio you ship, and real developers score its UI, UX and code separately, so the feedback tells you what to fix next.",
+    "story": "I wanted a place where developers could get real feedback on their portfolios instead of guessing whether a project reads well to a hiring manager. On DevFolio you drop in your portfolio URL (the screenshot is grabbed automatically, or you upload your own) and other developers rate it on UI, UX and code. Every redesign becomes a new version on the same portfolio, v1, v2, v3, so the whole history stays visible and progress is something you can see. AI Studio gives a roast, balanced feedback or actionable suggestions on demand, which you can keep private, save to your profile or share to Community Roasts. Likes count toward weekly and all-time leaderboards that keep the best work visible.",
     "built": "Go and Gin power the API with GORM against a PostgreSQL database on Neon, JWT auth via golang-jwt, and Swagger docs generated with swaggo. The frontend is SvelteKit on Svelte 5 with TypeScript and Tailwind CSS 4, styled with Phosphor Icons and mdsvex for content. AI Studio calls Groq's OpenAI-compatible chat completions endpoint (openai/gpt-oss-120b) to generate structured, scored reviews and roasts. Tests run through Vitest with vitest-browser-svelte and Playwright for end-to-end coverage, linted with ESLint and formatted with Prettier."
   },
   {
@@ -35,17 +47,30 @@
       "Next.js",
       "MCP"
     ],
-    "image": "https://res.cloudinary.com/dp1o87p4c/image/upload/v1789833316/f9741610-cec5-4b44-93be-55320ec05378.png",
+    "image": "/projects/snipstack.webp",
+    "shots": [
+      {
+        "src": "/projects/snipstack.webp"
+      },
+      {
+        "src": "/projects/snipstack-login.webp"
+      },
+      {
+        "src": "/projects/snipstack-agents.webp"
+      }
+    ],
+    "logo": "/projects/snipstack-logo.svg",
     "meta": "Personal · 2026 · Full-stack developer",
-    "live": false,
-    "liveUrl": "https://example.com",
+    "live": true,
+    "liveUrl": "https://snippet.nasi.work",
     "githubUrl": "https://github.com/Natnsis/Snippet-Boilerplate-Manager.git",
-    "summary": "A snippet and prompt manager for developers and AI coding agents, with a personal style profile agents can read to match your conventions.",
-    "story": "I kept losing good snippets and prompts across projects, and re-explaining my conventions to every new AI coding session got old fast. SnipStack is where I save and organize code snippets and prompts alongside a personal 'style profile' that agents can read to match how I actually write code. It has a social layer on top (collections, tags, follows, stars, comments and a trending feed), so it is not just a private vault. The part I am most proud of is the agent-integration story: a REST API with scoped API keys and a dedicated MCP server, so Claude, Gemini or any MCP-capable agent can search, fetch and fork my snippets and prompts mid-task instead of me copy-pasting them in.",
+    "summary": "A library for the code snippets and AI prompts you keep rewriting, with an MCP server so coding agents can search and reuse them mid-task.",
+    "story": "I kept rewriting the same debounce hooks, retry decorators and Dockerfiles, and re-typing the same system prompts into every new chat. SnipStack puts both on one shelf: save a snippet or a prompt once, tag it by language or target model, drop it into a collection, and set it public, unlisted or private. Public items can be forked with credit kept, and you can follow developers you trust to see what they publish, fork and star. The part I care about most is the agent side. Claude Code, Cursor, Gemini CLI or any MCP-capable agent can connect with a scoped API key and search, fetch and save snippets mid-task, following a personal style profile when it writes code. The key can only reach your content: it can never change your profile, follows or other keys, and you can rotate it any time.",
     "built": "Go's net/http serves the API with GORM against PostgreSQL, JWT sessions, GitHub OAuth alongside email/password auth, and OpenAPI/Swagger docs. The frontend is Next.js 16 on the App Router with React 19, TanStack Query, React Hook Form and Zod for forms, Tailwind CSS and shadcn/ui for the interface, Recharts for stats and next-themes for dark mode. Agent access runs through the official MCP SDK. Local development runs on Docker Compose, with production configs for Render and Fly.io on the backend and a standalone Docker image or Vercel/Netlify for the frontend."
   },
   {
     "title": "2026 Christmas",
+    "hidden": true,
     "categories": [
       "Landing Pages",
       "Web Apps",
@@ -68,6 +93,7 @@
   },
   {
     "title": "Solaris",
+    "hidden": true,
     "categories": [
       "Landing Pages",
       "Web Apps",
@@ -89,6 +115,7 @@
   },
   {
     "title": "Prime Capital",
+    "hidden": true,
     "categories": [
       "Landing Pages",
       "Web Apps",
@@ -111,6 +138,7 @@
   },
   {
     "title": "Flowery Invitation",
+    "hidden": true,
     "categories": [
       "Landing Pages",
       "Web Apps",
@@ -133,6 +161,7 @@
   },
   {
     "title": "Node Solutions",
+    "hidden": true,
     "categories": [
       "Landing Pages",
       "Web Apps",
@@ -156,6 +185,7 @@
   },
   {
     "title": "Yehulu Wallet",
+    "hidden": true,
     "categories": [
       "Landing Pages",
       "Web Apps",
@@ -178,6 +208,7 @@
   },
   {
     "title": "Nobel Lemat",
+    "hidden": true,
     "categories": [
       "Landing Pages",
       "Web Apps",
@@ -200,6 +231,7 @@
   },
   {
     "title": "Mereb Landing",
+    "hidden": true,
     "categories": [
       "Landing Pages",
       "Web Apps",
@@ -223,6 +255,7 @@
   },
   {
     "title": "Capsule",
+    "hidden": true,
     "categories": [
       "Mobile Apps",
       "Flutter"
@@ -243,6 +276,7 @@
   },
   {
     "title": "PlantPal",
+    "hidden": true,
     "categories": [
       "Mobile Apps",
       "Flutter",
@@ -266,6 +300,7 @@
   },
   {
     "title": "Linksy (Qontact)",
+    "hidden": true,
     "categories": [
       "Mobile Apps",
       "React Native"
@@ -285,6 +320,7 @@
   },
   {
     "title": "Poster Boi (Watermark Bot)",
+    "hidden": true,
     "categories": [
       "Bots",
       "Tools",
@@ -306,6 +342,7 @@
   },
   {
     "title": "Nati-Vim",
+    "hidden": true,
     "categories": [
       "Tools"
     ],
@@ -324,6 +361,7 @@
   },
   {
     "title": "Mereb gateway",
+    "hidden": true,
     "categories": [
       "Golang"
     ],
@@ -353,12 +391,39 @@
       "SvelteKit",
       "Neon"
     ],
+    "image": "/projects/prepplus.webp",
+    "shots": [
+      {
+        "src": "/projects/prepplus.webp",
+        "frame": "none"
+      },
+      {
+        "src": "/projects/prepplus-site.webp"
+      },
+      {
+        "src": "/projects/prepplus-library.webp",
+        "frame": "phone"
+      },
+      {
+        "src": "/projects/prepplus-reader.webp",
+        "frame": "phone"
+      },
+      {
+        "src": "/projects/prepplus-exam.webp",
+        "frame": "phone"
+      },
+      {
+        "src": "/projects/prepplus-readiness.webp",
+        "frame": "phone"
+      }
+    ],
+    "logo": "/projects/prepplus-logo.png",
     "meta": "Personal · 2026 · Full-stack developer",
     "status": "Live, free for students",
     "live": true,
     "liveUrl": "https://prepplus.nasi.work",
-    "summary": "Exam prep for Ethiopian students, from grade 12 to university exit exams: mock exams with real exam rules, notes for every year, and progress tracking.",
-    "story": "Exam prep for Ethiopian students, from grade 12 to university exit exams. Students take mock exams under real exam rules, read notes for every year, and track their progress. It is live and free for students.",
+    "summary": "Free exam prep for Ethiopian students, from grade 9 to university exit exams: notes, past questions, timed mock exams and an AI tutor, in English and Amharic.",
+    "story": "Past exam questions come from our own classrooms, written by our teachers and answered by our students, yet many platforms sell them back to the same students and leave behind the ones who can't pay. PrepPlus is free and stays free. It covers grades 9 to 12, the grade 12 national exam, freshman and remedial courses, and university exit exams such as software engineering, computer science, accounting, medicine and electrical engineering. Every chapter pairs a short note and video lessons with its own question bank, followed by chapter quizzes and timed full simulations. An AI tutor answers only from the course material, step by step and in English or Amharic, citing the note it used. Courses download for offline study and sync results when you are back online, and readiness scores, topic mastery and study streaks show which chapter to open next. Students can flag any question, and reviewers fix it and reply in the app. Lessons and questions are written and reviewed by Ethiopian teachers and university contributors.",
     "built": "A Go backend on a Neon database, a SvelteKit website and a Flutter app."
   },
   {
