@@ -444,5 +444,46 @@
     "summary": "A self-hostable media SDK: drop it into your stack and get uploads, streaming, live ingest from OBS or a camera, and recording while you stream.",
     "story": "A self-hostable, open-source media SDK. Drop it into your stack and get uploads, streaming, live ingest from OBS or a camera, and recording while you stream. It is in active development.",
     "built": "Rust with Axum and SeaORM, and FFmpeg for the media work."
+  },
+  {
+    "title": "Studio",
+    "categories": [
+      "Full Stack",
+      "Mobile Apps",
+      "Flutter",
+      "Golang"
+    ],
+    "tags": [
+      "Flutter",
+      "Go",
+      "PostgreSQL"
+    ],
+    "image": "/projects/studio.webp",
+    "shots": [
+      {
+        "src": "/projects/studio.webp",
+        "frame": "phone"
+      },
+      {
+        "src": "/projects/studio-home.webp",
+        "frame": "phone"
+      },
+      {
+        "src": "/projects/studio-library.webp",
+        "frame": "phone"
+      },
+      {
+        "src": "/projects/studio-explore.webp",
+        "frame": "phone"
+      }
+    ],
+    "logo": "/projects/studio-logo.svg",
+    "meta": "Personal · 2026 · Full-stack developer",
+    "status": "Live on Android",
+    "live": true,
+    "liveUrl": "https://studio.nasi.work",
+    "summary": "A YouTube audio player for Android: paste or share a link, or search, and it plays just the audio with the screen off, with playlists and history synced across your phones.",
+    "story": "Most of what I listen to on YouTube is music, mixes and audiobooks, and the official app stops the moment the screen goes off. Studio plays only the audio, in the background, with lock-screen and notification controls. Paste a video or playlist link, share one straight from the YouTube app, or search and browse trending picks and genres. Everything you play lands in your history, and you can build playlists, tag tracks, and import a whole YouTube playlist in one go. Sign in with email or Google and your playlists and history follow you to every phone you sign in on. Playlists can be made public to show up in Explore, or shared as a link that opens straight in the app, even for someone who isn't signed in yet. New versions install from inside the app, so updates don't wait on a store.",
+    "built": "The app is Flutter, with just_audio and audio_service for background playback and media controls, Provider for state, and Google Sign-In, app links and the native share sheet for accounts and sharing. YouTube extraction runs on the phone itself through youtube_explode_dart: the first version resolved streams on the server with yt-dlp, but YouTube kept flagging the datacenter IP as a bot, so moving it onto the device fixed that and also means the phone that plays a stream is the one that resolved it. A Go net/http API handles email/password and Google accounts (bcrypt and JWT) and syncs history and playlists against PostgreSQL on Neon, with a hand-written OpenAPI spec behind Swagger docs. It also serves the extractor's InnerTube client config, so when YouTube changes something the fix ships without an app release. The landing page is React and Vite with Tailwind CSS, serving the latest APK and its release notes."
   }
 ]
