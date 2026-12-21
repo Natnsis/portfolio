@@ -485,5 +485,43 @@
     "summary": "A YouTube audio player for Android: paste or share a link, or search, and it plays just the audio with the screen off, with playlists and history synced across your phones.",
     "story": "Most of what I listen to on YouTube is music, mixes and audiobooks, and the official app stops the moment the screen goes off. Studio plays only the audio, in the background, with lock-screen and notification controls. Paste a video or playlist link, share one straight from the YouTube app, or search and browse trending picks and genres. Everything you play lands in your history, and you can build playlists, tag tracks, and import a whole YouTube playlist in one go. Sign in with email or Google and your playlists and history follow you to every phone you sign in on. Playlists can be made public to show up in Explore, or shared as a link that opens straight in the app, even for someone who isn't signed in yet. New versions install from inside the app, so updates don't wait on a store.",
     "built": "The app is Flutter, with just_audio and audio_service for background playback and media controls, Provider for state, and Google Sign-In, app links and the native share sheet for accounts and sharing. YouTube extraction runs on the phone itself through youtube_explode_dart: the first version resolved streams on the server with yt-dlp, but YouTube kept flagging the datacenter IP as a bot, so moving it onto the device fixed that and also means the phone that plays a stream is the one that resolved it. A Go net/http API handles email/password and Google accounts (bcrypt and JWT) and syncs history and playlists against PostgreSQL on Neon, with a hand-written OpenAPI spec behind Swagger docs. It also serves the extractor's InnerTube client config, so when YouTube changes something the fix ships without an app release. The landing page is React and Vite with Tailwind CSS, serving the latest APK and its release notes."
+  },
+  {
+    "title": "QR Generator",
+    "categories": [
+      "Web Apps",
+      "Tools"
+    ],
+    "tags": [
+      "SvelteKit",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "image": "/projects/qr-generator.webp",
+    "shots": [
+      {
+        "src": "/projects/qr-generator.webp"
+      },
+      {
+        "src": "/projects/qr-generator-templates.webp"
+      },
+      {
+        "src": "/projects/qr-generator-colours.webp"
+      },
+      {
+        "src": "/projects/qr-generator-content.webp"
+      },
+      {
+        "src": "/projects/qr-generator-download.webp"
+      }
+    ],
+    "logo": "/projects/qr-generator-logo.svg",
+    "meta": "Personal · 2026 · Frontend developer",
+    "live": true,
+    "liveUrl": "https://qr.nasi.work",
+    "githubUrl": "https://github.com/Natnsis/qr-generator",
+    "summary": "A canvas for designing QR codes that still scan: pick a template and colours, add a picture or a frame, and download it, all in the browser with no account.",
+    "story": "Most free QR generators either make plain black squares or hide the nice designs behind a sign-up and a watermark. This one is a canvas instead. A code can hold a link, text, Wi-Fi details, a contact card, an email, a call, an SMS, a WhatsApp message, a calendar event, a location or a crypto address. Templates change its form, from classic squares and dots to coin, heart and sticker outlines, and colour themes restyle it without losing the form. You can upload, paste, drop or photograph a picture, then drag and resize it on the code, or set one as the background, and add a frame with a short call to action like \"Scan for the menu\". Because heavy styling is how QR codes stop working, every change is read back by a real decoder, and when a design fails \"Fix it\" repairs it in small steps, starting with ones nobody notices. Finished codes download as PNG, SVG, JPG, WebP or PDF, copy to the clipboard, come out in batches as a ZIP, or save as an editable link.",
+    "built": "SvelteKit and Svelte 5 runes with TypeScript, styled with Tailwind CSS 4, and built as a fully static site served from Cloudflare Workers at qr.nasi.work, so nothing ever leaves the browser. The qrcode library supplies the matrix and a custom renderer turns it and the design into a single SVG, with module and corner shapes, outlines and frames all drawn by hand. jsQR decodes every render to confirm it scans, and the repair steps raise error correction, add clear space and push colours apart until it does. fflate compresses designs into shareable links and packs batch ZIPs, and PDFs are written by hand as a one-page file around a JPEG. Undo, redo and autosave live in one editor state class, with Playwright and Vitest for tests."
   }
 ]
