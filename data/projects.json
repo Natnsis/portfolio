@@ -523,5 +523,42 @@
     "summary": "A canvas for designing QR codes that still scan: pick a template and colours, add a picture or a frame, and download it, all in the browser with no account.",
     "story": "Most free QR generators either make plain black squares or hide the nice designs behind a sign-up and a watermark. This one is a canvas instead. A code can hold a link, text, Wi-Fi details, a contact card, an email, a call, an SMS, a WhatsApp message, a calendar event, a location or a crypto address. Templates change its form, from classic squares and dots to coin, heart and sticker outlines, and colour themes restyle it without losing the form. You can upload, paste, drop or photograph a picture, then drag and resize it on the code, or set one as the background, and add a frame with a short call to action like \"Scan for the menu\". Because heavy styling is how QR codes stop working, every change is read back by a real decoder, and when a design fails \"Fix it\" repairs it in small steps, starting with ones nobody notices. Finished codes download as PNG, SVG, JPG, WebP or PDF, copy to the clipboard, come out in batches as a ZIP, or save as an editable link.",
     "built": "SvelteKit and Svelte 5 runes with TypeScript, styled with Tailwind CSS 4, and built as a fully static site served from Cloudflare Workers at qr.nasi.work, so nothing ever leaves the browser. The qrcode library supplies the matrix and a custom renderer turns it and the design into a single SVG, with module and corner shapes, outlines and frames all drawn by hand. jsQR decodes every render to confirm it scans, and the repair steps raise error correction, add clear space and push colours apart until it does. fflate compresses designs into shareable links and packs batch ZIPs, and PDFs are written by hand as a one-page file around a JPEG. Undo, redo and autosave live in one editor state class, with Playwright and Vitest for tests."
+  },
+  {
+    "title": "Stride",
+    "categories": [
+      "Full Stack",
+      "Web Apps",
+      "React",
+      "Golang"
+    ],
+    "tags": [
+      "Go",
+      "React",
+      "SQLite"
+    ],
+    "image": "/projects/stride.webp",
+    "shots": [
+      {
+        "src": "/projects/stride.webp"
+      },
+      {
+        "src": "/projects/stride-colour.webp"
+      },
+      {
+        "src": "/projects/stride-activity.webp"
+      },
+      {
+        "src": "/projects/stride-races.webp"
+      }
+    ],
+    "logo": "/projects/stride-logo.svg",
+    "meta": "Personal · 2026 · Full-stack developer",
+    "live": true,
+    "liveUrl": "https://stride.nasi.work",
+    "githubUrl": "https://github.com/Natnsis/stride",
+    "summary": "A private income race for groups of up to three: every approved entry adds a slice to your landmark tower, and the tallest tower is winning.",
+    "story": "Stride turns saving up into a race between friends. Each person in a group of up to three gets a landmark, such as the Eiffel Tower, Big Ben or a pagoda, and its height follows the income they have logged over the last week, month or quarter. Every slice of a tower is one entry, so pressing it shows what the money was for and the proof attached to it. Entries start out private and only count once you approve them for your tower, so you decide what the group sees. A group can share its race publicly, in which case outsiders see names, towers and totals but never entries or proofs, and anyone without a group can ask to join one with a free place. There are 24 colours that restyle the whole app, a solo mode for racing yourself, friend requests and notifications, and it installs on a phone like a native app.",
+    "built": "The web app is React 19 and TypeScript, built with Vite and Tailwind CSS and installable as a PWA. The API is Go's standard library with SQLite, and the SQLite driver is its only direct dependency. Signing in goes through a Telegram bot: it checks the phone number belongs to the account, then sends a six-digit code that works once, for five minutes, only in the browser that asked. Names, amounts, proofs and photos are encrypted with AES-256-GCM before they reach the database, so a stolen backup can't be read without the server's key. A Cloudflare Worker serves the app at stride.nasi.work and passes API requests to the Go server, which runs under systemd behind nginx, and the deploy script tests each version and rolls back if it doesn't start."
   }
 ]
