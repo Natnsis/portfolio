@@ -382,49 +382,49 @@
       "Full Stack",
       "Web Apps",
       "Mobile Apps",
-      "Flutter",
+      "Kotlin",
       "Golang"
     ],
     "tags": [
       "Go",
-      "Flutter",
+      "Kotlin",
       "SvelteKit",
       "Neon"
     ],
-    "image": "/projects/prepplus.webp",
+    "image": "/projects/lihiq.webp",
     "shots": [
       {
-        "src": "/projects/prepplus.webp",
+        "src": "/projects/lihiq.webp",
         "frame": "none"
       },
       {
-        "src": "/projects/prepplus-site.webp"
+        "src": "/projects/lihiq-site.webp"
       },
       {
-        "src": "/projects/prepplus-library.webp",
+        "src": "/projects/lihiq-library.webp",
         "frame": "phone"
       },
       {
-        "src": "/projects/prepplus-reader.webp",
+        "src": "/projects/lihiq-reader.webp",
         "frame": "phone"
       },
       {
-        "src": "/projects/prepplus-exam.webp",
+        "src": "/projects/lihiq-exam.webp",
         "frame": "phone"
       },
       {
-        "src": "/projects/prepplus-readiness.webp",
+        "src": "/projects/lihiq-readiness.webp",
         "frame": "phone"
       }
     ],
-    "logo": "/projects/prepplus-logo.png",
+    "logo": "/projects/lihiq-logo.png",
     "meta": "Personal · 2026 · Full-stack developer",
     "status": "Live, free for students",
     "live": true,
     "liveUrl": "https://lihiq.nasi.work",
     "summary": "Free exam prep for Ethiopian students, from grade 9 to university exit exams: notes, past questions, timed mock exams and an AI tutor, in English and Amharic.",
     "story": "Past exam questions come from our own classrooms, written by our teachers and answered by our students, yet many platforms sell them back to the same students and leave behind the ones who can't pay. Lihiq is free and stays free. It covers grades 9 to 12, the grade 12 national exam, freshman and remedial courses, and university exit exams such as software engineering, computer science, accounting, medicine and electrical engineering. Every chapter pairs a short note and video lessons with its own question bank, followed by chapter quizzes and timed full simulations. An AI tutor answers only from the course material, step by step and in English or Amharic, citing the note it used. Courses download for offline study and sync results when you are back online, and readiness scores, topic mastery and study streaks show which chapter to open next. Students can flag any question, and reviewers fix it and reply in the app. Lessons and questions are written and reviewed by Ethiopian teachers and university contributors.",
-    "built": "A Go backend on a Neon database, a SvelteKit website and a Flutter app."
+    "built": "A Go backend on a Neon database, a SvelteKit website and a native Android app in Kotlin with Jetpack Compose."
   },
   {
     "title": "Surge",
