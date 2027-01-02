@@ -21,7 +21,7 @@ const FOCUS = [
   },
   {
     title: "Products for students",
-    text: "Apps that help Ethiopian students: PrepPlus for national and exit exams, and a companion app for Assosa University.",
+    text: "Apps that help Ethiopian students: Lihiq for national and exit exams, and a companion app for Assosa University.",
   },
 ];
 
@@ -60,9 +60,9 @@ export const Home = () => (
         {RULE}
         <p className="m-0">
           I build reliable Go backends and the web and mobile apps that run on
-          them. By day that means fintech services at Pitron Tech Solutions in
-          Addis Ababa. On my own, it means PrepPlus, an exam prep platform for
-          Ethiopian students. Open to new work.
+          them: fintech services at Pitron Tech Solutions in Addis Ababa, and
+          Lihiq, a free exam prep platform for the Ethiopian students who need
+          it. Open to new work.
         </p>
         <div className="flex flex-wrap gap-3">
           <a
