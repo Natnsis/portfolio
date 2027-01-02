@@ -385,7 +385,7 @@ const SeatMap = ({
   return (
     <aside
       aria-label="Jump to a project"
-      className={`fixed top-1/2 right-1 z-30 flex -translate-y-1/2 flex-col gap-4 p-2 transition-opacity duration-300 sm:max-[1099px]:right-3 min-[1100px]:right-[max(16px,calc((100vw-640px)/4-104px),calc((100vw-640px)/2-272px))] min-[1100px]:w-[208px] min-[1100px]:p-4 ${
+      className={`fixed top-1/2 right-1 z-30 flex -translate-y-1/2 flex-col gap-4 p-2 transition-opacity duration-300 sm:max-[1099px]:right-3 min-[1100px]:right-[max(16px,calc((100vw-clamp(640px,50vw,900px))/4-104px),calc((100vw-clamp(640px,50vw,900px))/2-272px))] min-[1100px]:w-[208px] min-[1100px]:p-4 ${
         shown
           ? "opacity-40 focus-within:opacity-100 hover:opacity-100"
           : "pointer-events-none opacity-0"

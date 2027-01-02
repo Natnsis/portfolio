@@ -29,7 +29,7 @@ const FOCUS = [
 // and each project's details open over it.
 export const Home = () => (
   <div className="min-h-screen text-[15px] leading-[1.7]">
-    <div className="mx-auto flex max-w-[640px] flex-col gap-16 px-6 pt-8 pb-16">
+    <div className="mx-auto flex max-w-[clamp(640px,50vw,900px)] flex-col gap-16 px-6 pt-8 pb-16">
       <header className="flex flex-wrap items-center justify-between gap-4 text-[12px] uppercase tracking-[0.14em]">
         <a href="#top" className="font-medium text-n-ink">
           nasi.work
