@@ -70,7 +70,7 @@ const Modal = ({
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
       className={`m-auto max-h-[85vh] w-[calc(100%-48px)] overflow-y-auto rounded-[12px] bg-n-paper p-0 text-[15px] leading-[1.8] text-n-text shadow-[0_32px_80px_rgba(17,17,17,0.25)] backdrop:bg-[rgba(17,17,17,0.42)] ${
-        wide ? "max-w-[560px]" : "max-w-[460px]"
+        wide ? "max-w-[clamp(560px,44vw,760px)]" : "max-w-[clamp(460px,36vw,640px)]"
       }`}
     >
       <div className={`flex flex-col gap-6 ${wide ? "p-9" : "p-8"} max-sm:p-6`}>
