@@ -60,9 +60,8 @@ export const Home = () => (
         {RULE}
         <p className="m-0">
           I build reliable Go backends and the web and mobile apps that run on
-          them: fintech services at Pitron Tech Solutions in Addis Ababa, and
-          Lihiq, a free exam prep platform for the Ethiopian students who need
-          it. Open to new work.
+          them: fintech services in Addis Ababa, and Lihiq, a free exam prep
+          platform for the Ethiopian students who need it.
         </p>
         <div className="flex flex-wrap gap-3">
           <a

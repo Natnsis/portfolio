@@ -148,8 +148,8 @@ export const SiteNav = () => {
       >
         <div className="flex flex-col gap-4">
           <p className="m-0">
-            I work on the fintech team at Pitron Tech Solutions in Addis Ababa,
-            building backend services in Go.
+            I work on a fintech team in Addis Ababa, building backend
+            services in Go.
           </p>
           <p className="m-0">
             I studied Computer Science at Assosa University, where I worked with

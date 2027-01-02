@@ -8,7 +8,7 @@ const term = VT323({ subsets: ["latin"], weight: "400", variable: "--font-term" 
 
 export const metadata: Metadata = {
   title: "Natnael Sisay",
-  description: "Go backends and the web and mobile apps that run on them. Fintech at Pitron Tech Solutions, Addis Ababa.",
+  description: "Go backends and the web and mobile apps that run on them. Fintech in Addis Ababa.",
 };
 
 export default function RootLayout({

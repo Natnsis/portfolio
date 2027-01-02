@@ -373,7 +373,7 @@
     "status": "In production",
     "live": false,
     "summary": "My side of a payment gateway integration with an MFI's core banking: loan repayments, savings deposits, bulk account verification and bulk payouts.",
-    "story": "Built at Pitron Tech Solutions on the fintech team. The gateway talks to a microfinance institution's core banking system to handle loan repayments, savings deposits, bulk account verification and bulk payouts. It is in production.",
+    "story": "Built on a fintech team. The gateway talks to a microfinance institution's core banking system to handle loan repayments, savings deposits, bulk account verification and bulk payouts. It is in production.",
     "built": "Go microservices."
   },
   {
